@@ -25,6 +25,12 @@ let peerPresent = false;
 let localStream = null;
 let peerState = null;
 let signalQueue = Promise.resolve();
+let pendingText = null;
+let pendingId = null;
+const receivedIds = new Set();
+let deliveryTimer = null;
+const chatStatus = document.querySelector('#chat-status');
+const sendButton = document.querySelector('#chat button');
 
 const invitation = new URLSearchParams(location.search);
 if (invitation.get('room')) {
@@ -53,6 +59,35 @@ function send(data) {
     return true;
 }
 
+function publishMedia() {
+    let video = false;
+    let audio = false;
+    if (localStream) {
+        video = localStream.getVideoTracks().some(function (track) {
+            return track.enabled && track.readyState === 'live';
+        });
+        audio = localStream.getAudioTracks().some(function (track) {
+            return track.enabled && track.readyState === 'live';
+        });
+    }
+    send({type: 'media_ready', data: {video: video, audio: audio}});
+}
+
+function showPeerMedia(data) {
+    if (!data) return;
+    remoteStatus.textContent = 'Камера собеседника ' + (data.video ? 'включена' : 'выключена') +
+        ', микрофон ' + (data.audio ? 'включён.' : 'выключен.');
+}
+
+function playRemote() {
+    remoteVideo.play().catch(function (error) {
+        if (error.name !== 'NotAllowedError') return;
+        remoteVideo.muted = true;
+        remoteVideo.play().catch(function () {});
+        document.querySelector('#remote-audio').hidden = false;
+    });
+}
+
 function closePeer() {
     if (peerState) peerState.connection.close();
     peerState = null;
@@ -75,6 +110,10 @@ function stopMedia() {
 function showFailure(text) {
     clearTimeout(reconnectTimer);
     clearInterval(heartbeat);
+    clearTimeout(deliveryTimer);
+    pendingText = null;
+    pendingId = null;
+    sendButton.disabled = false;
     closePeer();
     stopMedia();
     busy(false);
@@ -99,7 +138,7 @@ function reconnect(reason) {
     }, 5000);
 }
 
-// Настройка WebRTC следует схеме согласования встречных offer.
+// Только sign создаёт offer. Оба участника заранее согласуют аудио и видео.
 function getPeer() {
     if (peerState) return peerState;
     const connection = new RTCPeerConnection({
@@ -108,11 +147,16 @@ function getPeer() {
     const state = {
         connection: connection,
         makingOffer: false,
-        ignoreOffer: false,
-        settingRemoteAnswer: false,
-        candidates: []
+        candidates: [],
+        remoteStream: new MediaStream(),
+        senders: {
+            audio: connection.addTransceiver('audio', {direction: 'sendrecv'}).sender,
+            video: connection.addTransceiver('video', {direction: 'sendrecv'}).sender
+        },
+        restartCount: 0
     };
     peerState = state;
+
 
     connection.onicecandidate = function (event) {
         if (peerState === state && event.candidate) {
@@ -121,82 +165,84 @@ function getPeer() {
     };
     connection.ontrack = function (event) {
         if (peerState !== state) return;
-        remoteVideo.srcObject = event.streams[0];
-        remoteStatus.textContent = 'Получаем медиа собеседника.';
-        remoteVideo.play().catch(function () {
-            remoteStatus.textContent = 'Нажмите воспроизведение на видео, чтобы включить звук.';
-        });
+        state.remoteStream.addTrack(event.track);
+        event.track.onunmute = function () {
+            remoteVideo.srcObject = state.remoteStream;
+            playRemote();
+        };
+        if (!event.track.muted) {
+            remoteVideo.srcObject = state.remoteStream;
+            playRemote();
+        }
     };
     connection.onconnectionstatechange = function () {
         if (peerState !== state) return;
         if (connection.connectionState === 'connected') {
+            state.restartCount = 0;
             mediaStatus.textContent = 'Медиасоединение установлено.';
         }
         if (connection.connectionState === 'disconnected') {
-            mediaStatus.textContent = 'Медиасвязь прервалась. Ожидаем восстановления…';
+            mediaStatus.textContent = 'Восстанавливаем медиасвязь…';
         }
         if (connection.connectionState === 'failed') {
-            mediaStatus.textContent = 'Видеосвязь не установилась. Для некоторых сетей нужен TURN-сервер. Переписка продолжает работать.';
+            if (currentRole === 'sign' && state.restartCount < 2) {
+                state.restartCount += 1;
+                connection.restartIce();
+            } else {
+                mediaStatus.textContent = 'Прямое медиасоединение недоступно. Для этой сети нужен TURN-сервер.';
+            }
         }
     };
-    connection.onnegotiationneeded = async function () {
-        if (!peerPresent || peerState !== state) return;
-        try {
-            state.makingOffer = true;
-            await connection.setLocalDescription();
-            if (peerState === state) {
-                send({type: connection.localDescription.type, data: connection.localDescription.toJSON()});
-            }
-        } catch (error) {
-            if (peerState === state) mediaStatus.textContent = 'Не удалось согласовать видеосвязь.';
-        } finally {
-            state.makingOffer = false;
-        }
+    connection.onnegotiationneeded = function () {
+        makeOffer(state).catch(function () {
+            mediaStatus.textContent = 'Не удалось согласовать видеосвязь.';
+        });
     };
     if (localStream) {
-        for (const track of localStream.getTracks()) connection.addTrack(track, localStream);
+        for (const track of localStream.getTracks()) state.senders[track.kind].replaceTrack(track);
     }
     return state;
 }
 
+async function makeOffer(state) {
+    if (currentRole !== 'sign' || !peerPresent || peerState !== state) return;
+    if (state.makingOffer || state.connection.signalingState !== 'stable') return;
+    state.makingOffer = true;
+    try {
+        await state.connection.setLocalDescription(await state.connection.createOffer());
+        if (peerState === state) {
+            send({type: 'offer', data: state.connection.localDescription.toJSON()});
+        }
+    } finally {
+        state.makingOffer = false;
+    }
+}
+
 async function handleSignal(data) {
     if (!peerPresent) return;
+    if (data.type === 'media_ready') {
+        if (data.data.video || data.data.audio) await makeOffer(getPeer());
+        return;
+    }
     const state = getPeer();
     const connection = state.connection;
     if (data.type === 'ice_candidate') {
-        if (state.ignoreOffer) return;
-        if (!connection.remoteDescription) {
-            state.candidates.push(data.data);
-        } else {
-            await connection.addIceCandidate(data.data);
-        }
+        if (!connection.remoteDescription) state.candidates.push(data.data);
+        else await connection.addIceCandidate(data.data);
         return;
     }
-
-    const readyForOffer = !state.makingOffer && (
-        connection.signalingState === 'stable' || state.settingRemoteAnswer
-    );
-    const collision = data.type === 'offer' && !readyForOffer;
-    // При одновременных предложениях роль speech уступает роли sign.
-    state.ignoreOffer = currentRole === 'sign' && collision;
-    if (state.ignoreOffer) {
-        state.candidates = [];
-        return;
-    }
-    state.settingRemoteAnswer = data.type === 'answer';
-    try {
-        await connection.setRemoteDescription(data.data);
-    } finally {
-        state.settingRemoteAnswer = false;
-    }
+    if (data.type === 'offer' && currentRole !== 'speech') return;
+    if (data.type === 'answer' && connection.signalingState !== 'have-local-offer') return;
+    await connection.setRemoteDescription(data.data);
     if (peerState !== state) return;
     for (const candidate of state.candidates) await connection.addIceCandidate(candidate);
     state.candidates = [];
     if (data.type === 'offer') {
-        await connection.setLocalDescription();
+        await connection.setLocalDescription(await connection.createAnswer());
         send({type: 'answer', data: connection.localDescription.toJSON()});
     }
 }
+
 
 async function enter(room, role, restoring = false) {
     const response = await fetch('/rooms/' + encodeURIComponent(room));
@@ -238,23 +284,24 @@ async function enter(room, role, restoring = false) {
             peerPresent = data.participants === 2;
             status.textContent = peerPresent ? 'Вы оба в комнате.' : 'Вы в комнате. Ожидаем друга…';
             remoteStatus.textContent = peerPresent ? 'Собеседник подключён. Ожидаем включения медиа.' : 'Ожидаем собеседника.';
-            if (peerPresent) getPeer();
+            if (peerPresent) showPeerMedia(data.peer_media);
+            publishMedia();
             clearInterval(heartbeat);
             heartbeat = setInterval(function () {
-                if (Date.now() - lastReply > 45000) {
+                if (Date.now() - lastReply > 20000) {
                     currentSocket.close(4000, 'Нет ответа сервера');
                 } else if (currentSocket.readyState === WebSocket.OPEN) {
                     currentSocket.send(JSON.stringify({type: 'ping'}));
                 }
-            }, 15000);
+            }, 5000);
         }
         if (data.type === 'peer_joined') {
             peerPresent = true;
             closePeer();
             signalQueue = Promise.resolve();
-            getPeer();
             status.textContent = 'Друг подключился.';
-            remoteStatus.textContent = 'Собеседник подключён. Ожидаем включения медиа.';
+            showPeerMedia(data.media);
+            publishMedia();
         }
         if (data.type === 'peer_left') {
             peerPresent = false;
@@ -262,9 +309,41 @@ async function enter(room, role, restoring = false) {
             status.textContent = 'Друг вышел. Ожидаем подключения…';
             remoteStatus.textContent = 'Собеседник отключился.';
         }
-        if (data.type === 'text') addMessage('Друг', data.text);
-        if (data.type === 'error') status.textContent = data.message;
-        if (['offer', 'answer', 'ice_candidate'].includes(data.type)) {
+        if (data.type === 'media_ready') showPeerMedia(data.data);
+        if (data.type === 'text') {
+            if (!data.id || !receivedIds.has(data.id)) {
+                addMessage('Друг', data.text);
+                if (data.id) receivedIds.add(data.id);
+            }
+            if (data.id) send({type: 'text_received', id: data.id});
+            chatStatus.textContent = 'Сообщение получено.';
+        }
+        if (data.type === 'text_sent' && pendingText !== null) {
+            chatStatus.textContent = 'Ожидаем подтверждение от собеседника…';
+        }
+        if (data.type === 'text_received' && data.id === pendingId) {
+            clearTimeout(deliveryTimer);
+            addMessage('Вы', pendingText);
+            pendingText = null;
+            pendingId = null;
+            sendButton.disabled = false;
+            document.querySelector('#text').value = '';
+            chatStatus.textContent = 'Сообщение получено собеседником.';
+        }
+        if (data.type === 'pong' && data.participants === 1 && peerPresent) {
+            peerPresent = false;
+            closePeer();
+            status.textContent = 'Собеседник отключился. Ожидаем подключения…';
+            remoteStatus.textContent = 'Собеседник отключился.';
+        }
+        if (data.type === 'error') {
+            status.textContent = data.message;
+            chatStatus.textContent = data.message;
+            clearTimeout(deliveryTimer);
+            pendingText = null;
+            sendButton.disabled = false;
+        }
+        if (['offer', 'answer', 'ice_candidate', 'media_ready'].includes(data.type)) {
             signalQueue = signalQueue.then(function () {
                 if (socket === currentSocket) return handleSignal(data);
             }).catch(function () {
@@ -329,6 +408,7 @@ document.querySelector('#leave').onclick = function () {
     leaving = true;
     clearTimeout(reconnectTimer);
     clearInterval(heartbeat);
+    send({type: 'leave'});
     if (socket) socket.close(1000, 'Выход из комнаты');
     socket = null;
     peerPresent = false;
@@ -368,13 +448,16 @@ mediaButton.onclick = async function () {
         cameraButton.textContent = 'Выключить камеру';
         microphoneButton.textContent = 'Выключить микрофон';
         document.querySelector('#local-status').textContent = 'Камера и микрофон включены.';
+        for (const track of stream.getTracks()) track.onended = publishMedia;
+        publishMedia();
         mediaStatus.textContent = peerPresent ? 'Устанавливаем медиасоединение…' : 'Медиа включены. Ожидаем друга.';
         if (peerPresent) {
-            if (peerState) {
-                for (const track of stream.getTracks()) peerState.connection.addTrack(track, stream);
-            } else {
-                getPeer();
+            const state = getPeer();
+            for (const track of stream.getTracks()) {
+                await state.senders[track.kind].replaceTrack(track);
             }
+            publishMedia();
+            await makeOffer(state);
         }
     } catch (error) {
         mediaStatus.textContent = error.name === 'NotAllowedError'
@@ -390,6 +473,7 @@ cameraButton.onclick = function () {
     for (const track of localStream.getVideoTracks()) {
         track.enabled = !track.enabled;
         cameraButton.textContent = track.enabled ? 'Выключить камеру' : 'Включить камеру';
+        publishMedia();
     }
 };
 
@@ -398,6 +482,7 @@ microphoneButton.onclick = function () {
     for (const track of localStream.getAudioTracks()) {
         track.enabled = !track.enabled;
         microphoneButton.textContent = track.enabled ? 'Выключить микрофон' : 'Включить микрофон';
+        publishMedia();
     }
 };
 
@@ -405,20 +490,46 @@ document.querySelector('#chat').onsubmit = function (event) {
     event.preventDefault();
     const input = document.querySelector('#text');
     const text = input.value.trim();
-    if (!text) return;
-    if (!send({type: 'text', text: text})) {
+    if (!text || pendingText !== null) return;
+    if (!peerPresent) {
+        chatStatus.textContent = 'Собеседник ещё не подключён к этой комнате.';
+        return;
+    }
+    const id = crypto.randomUUID();
+    if (!send({type: 'text', text: text, confirm: true, id: id})) {
         status.textContent = 'Восстанавливаем связь. Отправьте сообщение после подключения.';
         return;
     }
-    addMessage('Вы', text);
-    input.value = '';
+    pendingText = text;
+    pendingId = id;
+    sendButton.disabled = true;
+    chatStatus.textContent = 'Отправляем…';
+    deliveryTimer = setTimeout(function () {
+        pendingText = null;
+        sendButton.disabled = false;
+        chatStatus.textContent = 'Подтверждение не пришло. Текст сохранён, проверьте подключение.';
+    }, 10000);
 };
 
 window.addEventListener('pagehide', function () {
     leaving = true;
     clearTimeout(reconnectTimer);
     clearInterval(heartbeat);
+    clearTimeout(deliveryTimer);
+    pendingText = null;
+    pendingId = null;
+    sendButton.disabled = false;
     closePeer();
     stopMedia();
+    send({type: 'leave'});
     if (socket) socket.close(1000, 'Страница закрыта');
 });
+
+document.querySelector('#remote-audio').onclick = function () {
+    remoteVideo.muted = false;
+    remoteVideo.play().then(function () {
+        document.querySelector('#remote-audio').hidden = true;
+    }).catch(function () {
+        remoteStatus.textContent = 'Не удалось включить воспроизведение. Проверьте звук браузера.';
+    });
+};

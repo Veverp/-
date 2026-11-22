@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>RSL Translator — прототип</title>
     <link rel="stylesheet" href="/static/style.css">
-    <script src="/static/room.js" defer></script>
+    <script src="/static/room.js?v=5" defer></script>
 </head>
 <body>
 <main>
@@ -45,6 +45,7 @@
             <section>
                 <h3>Собеседник</h3>
                 <video id="remote-video" autoplay playsinline controls></video>
+                <button id="remote-audio" type="button" hidden>Включить звук собеседника</button>
                 <p id="remote-status">Ожидаем собеседника.</p>
             </section>
         </div>
@@ -57,6 +58,7 @@
         <h3>Сообщения</h3>
         <p id="empty-chat">Сообщений пока нет.</p>
         <ul id="messages" aria-live="polite"></ul>
+        <p id="chat-status" role="status"></p>
         <form id="chat" class="row">
             <input id="text" aria-label="Сообщение" placeholder="Напишите сообщение" required maxlength="4000">
             <button type="submit">Отправить</button>
