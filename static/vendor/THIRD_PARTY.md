@@ -1,0 +1,3 @@
+MediaPipe Tasks Vision 0.10.21 загружается скриптом gestures/download_assets.py из закреплённой npm-дистрибуции через jsDelivr. Модель hand_landmarker (float16, версия 1) поставляется из официального хранилища Google mediapipe-models. Скрипт загрузки сохраняет исходную лицензию Apache 2.0 (LICENSE) рядом с файлами. См. https://github.com/google-ai-edge/mediapipe и https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker .
+
+Это предварительно обученные ресурсы для *обнаружения ключевых точек* кисти, а не классификатор РЖЯ. Классификатор, обученный на РЖЯ, и словарь видеожестов не включены.
