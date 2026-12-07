@@ -1,0 +1,122 @@
+[
+  {
+    "word": "да",
+    "url": "/static/slovo_examples/00.mp4",
+    "sample_id": "8f8056fe-ceb5-4324-a5ca-6d8e95184692",
+    "split": "учебный пример, не независимая проверка"
+  },
+  {
+    "word": "я",
+    "url": "/static/slovo_examples/01.mp4",
+    "sample_id": "0cca1e04-3f13-45e2-918c-190de5231e2a",
+    "split": "учебный пример, не независимая проверка"
+  },
+  {
+    "word": "ты",
+    "url": "/static/slovo_examples/02.mp4",
+    "sample_id": "34272756-ef46-44c8-a97a-a0bb69f5f334",
+    "split": "учебный пример, не независимая проверка"
+  },
+  {
+    "word": "мы",
+    "url": "/static/slovo_examples/03.mp4",
+    "sample_id": "a2c96926-aacd-4263-a810-42ab5bf85f78",
+    "split": "учебный пример, не независимая проверка"
+  },
+  {
+    "word": "знать",
+    "url": "/static/slovo_examples/04.mp4",
+    "sample_id": "301e9743-de4a-4ca7-a17c-d6f2f610d9f0",
+    "split": "учебный пример, не независимая проверка"
+  },
+  {
+    "word": "хотеть",
+    "url": "/static/slovo_examples/05.mp4",
+    "sample_id": "c8ac7c57-b7ca-4a36-a640-2e2e64d87143",
+    "split": "учебный пример, не независимая проверка"
+  },
+  {
+    "word": "вода",
+    "url": "/static/slovo_examples/06.mp4",
+    "sample_id": "65414da1-268a-47d0-8f36-cf83cd9de28a",
+    "split": "учебный пример, не независимая проверка"
+  },
+  {
+    "word": "пить",
+    "url": "/static/slovo_examples/07.mp4",
+    "sample_id": "6001c55d-2d39-420c-829e-340ffc25d949",
+    "split": "учебный пример, не независимая проверка"
+  },
+  {
+    "word": "дом",
+    "url": "/static/slovo_examples/08.mp4",
+    "sample_id": "9a7e41a8-a2de-421e-8d22-0e7616ac1715",
+    "split": "учебный пример, не независимая проверка"
+  },
+  {
+    "word": "школа",
+    "url": "/static/slovo_examples/09.mp4",
+    "sample_id": "b2ba9e71-af75-4517-9dfb-263e8dc205b1",
+    "split": "учебный пример, не независимая проверка"
+  },
+  {
+    "word": "друг",
+    "url": "/static/slovo_examples/10.mp4",
+    "sample_id": "8835f8cc-9dc7-4f7b-b495-8b0102163c8d",
+    "split": "учебный пример, не независимая проверка"
+  },
+  {
+    "word": "хорошо",
+    "url": "/static/slovo_examples/11.mp4",
+    "sample_id": "abd6c0dc-7b4d-4f42-8485-407acb7f0e56",
+    "split": "учебный пример, не независимая проверка"
+  },
+  {
+    "word": "есть",
+    "url": "/static/slovo_examples/12.mp4",
+    "sample_id": "8b096958-4862-4f48-9377-9b3e7297a3b4",
+    "split": "учебный пример, не независимая проверка"
+  },
+  {
+    "word": "работать",
+    "url": "/static/slovo_examples/13.mp4",
+    "sample_id": "3a929715-418b-4e20-9f6e-97eb7246f63b",
+    "split": "учебный пример, не независимая проверка"
+  },
+  {
+    "word": "книга",
+    "url": "/static/slovo_examples/14.mp4",
+    "sample_id": "871b5ed5-04ad-4dab-9b60-82892b0f6179",
+    "split": "учебный пример, не независимая проверка"
+  },
+  {
+    "word": "сегодня",
+    "url": "/static/slovo_examples/15.mp4",
+    "sample_id": "6166869e-1076-48e9-9684-22cf21e228a6",
+    "split": "учебный пример, не независимая проверка"
+  },
+  {
+    "word": "время",
+    "url": "/static/slovo_examples/16.mp4",
+    "sample_id": "c2fa8716-25fe-43f7-adfb-b77011bf7279",
+    "split": "учебный пример, не независимая проверка"
+  },
+  {
+    "word": "семья",
+    "url": "/static/slovo_examples/17.mp4",
+    "sample_id": "c3c582bb-00ef-48cd-b8f5-cbf21473ca56",
+    "split": "учебный пример, не независимая проверка"
+  },
+  {
+    "word": "мать",
+    "url": "/static/slovo_examples/18.mp4",
+    "sample_id": "a1a428c3-5ddd-4baa-9de5-723eb9fe3f00",
+    "split": "учебный пример, не независимая проверка"
+  },
+  {
+    "word": "отец",
+    "url": "/static/slovo_examples/19.mp4",
+    "sample_id": "88cc3b6f-8839-40b0-bc82-d59b47533c9e",
+    "split": "учебный пример, не независимая проверка"
+  }
+]
