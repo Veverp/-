@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Видеозвонок — Мост</title>
+  <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <a href="/" class="brand">мост<span>●</span></a>
+  <nav aria-label="Разделы"><a href="/lab" class="switch-page">Жесты <span aria-hidden="true">→</span></a></nav>
+</header>
+<main>
+  <section id="lobby" class="card lobby">
+    <h1>Видеозвонок</h1>
+    <label>Язык общения
+      <select id="language">
+        <option value="ru">Русский</option>
+        <option value="rsl">Русский жестовый язык</option>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" id="audioOnly">Только звук</label>
+    <button id="join">Создать звонок</button>
+  </section>
+  <section id="call" hidden>
+    <div class="calltop">
+      <h2 id="status" role="status">Подключение…</h2>
+      <button id="copy" class="secondary">Скопировать ссылку</button>
+    </div>
+    <div class="layout">
+      <div>
+        <div class="videos">
+          <article class="tile">
+            <video id="remote" autoplay playsinline></video>
+            <div id="waiting">Отправьте ссылку собеседнику</div>
+            <span class="caption" id="peerLabel">Собеседник</span>
+          </article>
+          <article class="tile local">
+            <video id="local" autoplay playsinline muted></video>
+            <span class="caption">Вы</span>
+          </article>
+        </div>
+        <div class="controls">
+          <button id="mic" class="secondary" aria-pressed="false">Выключить микрофон</button>
+          <button id="camera" class="secondary" aria-pressed="false">Выключить камеру</button>
+          <button id="retry" class="secondary">Восстановить связь</button>
+          <button id="leave" class="danger">Завершить</button>
+        </div>
+        <button id="play" class="secondary" hidden>Включить звук собеседника</button>
+        <details class="hint connection">
+          <summary>Соединение</summary>
+          <p id="network"></p><p id="stats"></p>
+        </details>
+      </div>
+      <aside class="card">
+        <h2>Чат</h2>
+        <div id="messages" aria-live="polite"></div>
+        <form id="chat" class="compose">
+          <input id="text" aria-label="Сообщение" maxlength="2000" placeholder="Сообщение" autocomplete="off">
+          <button>Отправить</button>
+        </form>
+      </aside>
+    </div>
+  </section>
+  <p id="error" role="alert"></p>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
