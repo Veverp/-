@@ -1,0 +1,588 @@
+{
+  "selection": "Pooled out-of-fold macro-F1 on development signers only",
+  "folds": [
+    "validation pair",
+    "first training signer",
+    "second training signer"
+  ],
+  "chosen": {
+    "style": "active",
+    "threshold": 0.2,
+    "folds": [
+      {
+        "macro_f1": 0.938548752834467,
+        "accuracy": 0.9186046511627907,
+        "correct": 79,
+        "false_words": 6,
+        "missed": 0
+      },
+      {
+        "macro_f1": 0.7976616499790106,
+        "accuracy": 0.7614678899082569,
+        "correct": 83,
+        "false_words": 9,
+        "missed": 12
+      },
+      {
+        "macro_f1": 0.741555116670324,
+        "accuracy": 0.7551020408163265,
+        "correct": 74,
+        "false_words": 3,
+        "missed": 17
+      }
+    ],
+    "pooled": {
+      "macro_f1": 0.8390492375819307,
+      "accuracy": 0.8054607508532423,
+      "correct": 236,
+      "false_words": 18,
+      "missed": 29
+    }
+  },
+  "candidates": [
+    {
+      "style": "mean",
+      "threshold": 0.0,
+      "folds": [
+        {
+          "macro_f1": 0.9085737743373211,
+          "accuracy": 0.8837209302325582,
+          "correct": 76,
+          "false_words": 6,
+          "missed": 1
+        },
+        {
+          "macro_f1": 0.7983993988602284,
+          "accuracy": 0.7798165137614679,
+          "correct": 85,
+          "false_words": 10,
+          "missed": 8
+        },
+        {
+          "macro_f1": 0.7017099024617822,
+          "accuracy": 0.7142857142857143,
+          "correct": 70,
+          "false_words": 6,
+          "missed": 15
+        }
+      ],
+      "pooled": {
+        "macro_f1": 0.819277144965006,
+        "accuracy": 0.78839590443686,
+        "correct": 231,
+        "false_words": 22,
+        "missed": 24
+      }
+    },
+    {
+      "style": "mean",
+      "threshold": 0.1,
+      "folds": [
+        {
+          "macro_f1": 0.9085737743373211,
+          "accuracy": 0.8837209302325582,
+          "correct": 76,
+          "false_words": 6,
+          "missed": 1
+        },
+        {
+          "macro_f1": 0.7983993988602284,
+          "accuracy": 0.7798165137614679,
+          "correct": 85,
+          "false_words": 10,
+          "missed": 8
+        },
+        {
+          "macro_f1": 0.7065553494124924,
+          "accuracy": 0.7142857142857143,
+          "correct": 70,
+          "false_words": 6,
+          "missed": 18
+        }
+      ],
+      "pooled": {
+        "macro_f1": 0.8221524579948445,
+        "accuracy": 0.78839590443686,
+        "correct": 231,
+        "false_words": 22,
+        "missed": 27
+      }
+    },
+    {
+      "style": "mean",
+      "threshold": 0.15,
+      "folds": [
+        {
+          "macro_f1": 0.9085737743373211,
+          "accuracy": 0.8837209302325582,
+          "correct": 76,
+          "false_words": 6,
+          "missed": 1
+        },
+        {
+          "macro_f1": 0.809035508142651,
+          "accuracy": 0.7889908256880734,
+          "correct": 86,
+          "false_words": 9,
+          "missed": 9
+        },
+        {
+          "macro_f1": 0.7105342484733587,
+          "accuracy": 0.7244897959183674,
+          "correct": 71,
+          "false_words": 5,
+          "missed": 18
+        }
+      ],
+      "pooled": {
+        "macro_f1": 0.8276748650092336,
+        "accuracy": 0.7952218430034129,
+        "correct": 233,
+        "false_words": 20,
+        "missed": 28
+      }
+    },
+    {
+      "style": "mean",
+      "threshold": 0.2,
+      "folds": [
+        {
+          "macro_f1": 0.9173469387755103,
+          "accuracy": 0.8953488372093024,
+          "correct": 77,
+          "false_words": 5,
+          "missed": 1
+        },
+        {
+          "macro_f1": 0.8152651581223009,
+          "accuracy": 0.7981651376146789,
+          "correct": 87,
+          "false_words": 8,
+          "missed": 9
+        },
+        {
+          "macro_f1": 0.7181749467463754,
+          "accuracy": 0.7346938775510204,
+          "correct": 72,
+          "false_words": 4,
+          "missed": 19
+        }
+      ],
+      "pooled": {
+        "macro_f1": 0.8351631267792896,
+        "accuracy": 0.8054607508532423,
+        "correct": 236,
+        "false_words": 17,
+        "missed": 29
+      }
+    },
+    {
+      "style": "mean",
+      "threshold": 0.25,
+      "folds": [
+        {
+          "macro_f1": 0.9192926633018799,
+          "accuracy": 0.8953488372093024,
+          "correct": 77,
+          "false_words": 5,
+          "missed": 2
+        },
+        {
+          "macro_f1": 0.8152651581223009,
+          "accuracy": 0.7981651376146789,
+          "correct": 87,
+          "false_words": 8,
+          "missed": 9
+        },
+        {
+          "macro_f1": 0.7235196351267781,
+          "accuracy": 0.7448979591836735,
+          "correct": 73,
+          "false_words": 3,
+          "missed": 19
+        }
+      ],
+      "pooled": {
+        "macro_f1": 0.8378549945929072,
+        "accuracy": 0.8088737201365188,
+        "correct": 237,
+        "false_words": 16,
+        "missed": 30
+      }
+    },
+    {
+      "style": "mean",
+      "threshold": 0.3,
+      "folds": [
+        {
+          "macro_f1": 0.9363224077509793,
+          "accuracy": 0.9186046511627907,
+          "correct": 79,
+          "false_words": 3,
+          "missed": 2
+        },
+        {
+          "macro_f1": 0.8046107331821617,
+          "accuracy": 0.7798165137614679,
+          "correct": 85,
+          "false_words": 7,
+          "missed": 13
+        },
+        {
+          "macro_f1": 0.6951568687176364,
+          "accuracy": 0.7142857142857143,
+          "correct": 70,
+          "false_words": 3,
+          "missed": 22
+        }
+      ],
+      "pooled": {
+        "macro_f1": 0.8308715625248487,
+        "accuracy": 0.7986348122866894,
+        "correct": 234,
+        "false_words": 13,
+        "missed": 37
+      }
+    },
+    {
+      "style": "mean",
+      "threshold": 0.35,
+      "folds": [
+        {
+          "macro_f1": 0.9266306522609045,
+          "accuracy": 0.9069767441860465,
+          "correct": 78,
+          "false_words": 3,
+          "missed": 3
+        },
+        {
+          "macro_f1": 0.8063992420129241,
+          "accuracy": 0.7798165137614679,
+          "correct": 85,
+          "false_words": 7,
+          "missed": 14
+        },
+        {
+          "macro_f1": 0.6605442176870748,
+          "accuracy": 0.6836734693877551,
+          "correct": 67,
+          "false_words": 3,
+          "missed": 25
+        }
+      ],
+      "pooled": {
+        "macro_f1": 0.8186645045499183,
+        "accuracy": 0.7849829351535836,
+        "correct": 230,
+        "false_words": 13,
+        "missed": 42
+      }
+    },
+    {
+      "style": "mean",
+      "threshold": 0.4,
+      "folds": [
+        {
+          "macro_f1": 0.9003938417472254,
+          "accuracy": 0.872093023255814,
+          "correct": 75,
+          "false_words": 3,
+          "missed": 7
+        },
+        {
+          "macro_f1": 0.779686233467746,
+          "accuracy": 0.7706422018348624,
+          "correct": 84,
+          "false_words": 4,
+          "missed": 18
+        },
+        {
+          "macro_f1": 0.5986119700405416,
+          "accuracy": 0.6224489795918368,
+          "correct": 61,
+          "false_words": 3,
+          "missed": 32
+        }
+      ],
+      "pooled": {
+        "macro_f1": 0.7838437513330163,
+        "accuracy": 0.7508532423208191,
+        "correct": 220,
+        "false_words": 10,
+        "missed": 57
+      }
+    },
+    {
+      "style": "active",
+      "threshold": 0.0,
+      "folds": [
+        {
+          "macro_f1": 0.938548752834467,
+          "accuracy": 0.9186046511627907,
+          "correct": 79,
+          "false_words": 6,
+          "missed": 0
+        },
+        {
+          "macro_f1": 0.7913542875948891,
+          "accuracy": 0.7614678899082569,
+          "correct": 83,
+          "false_words": 9,
+          "missed": 11
+        },
+        {
+          "macro_f1": 0.7388888888888889,
+          "accuracy": 0.7448979591836735,
+          "correct": 73,
+          "false_words": 5,
+          "missed": 13
+        }
+      ],
+      "pooled": {
+        "macro_f1": 0.8329672977688477,
+        "accuracy": 0.8020477815699659,
+        "correct": 235,
+        "false_words": 20,
+        "missed": 24
+      }
+    },
+    {
+      "style": "active",
+      "threshold": 0.1,
+      "folds": [
+        {
+          "macro_f1": 0.938548752834467,
+          "accuracy": 0.9186046511627907,
+          "correct": 79,
+          "false_words": 6,
+          "missed": 0
+        },
+        {
+          "macro_f1": 0.7913542875948891,
+          "accuracy": 0.7614678899082569,
+          "correct": 83,
+          "false_words": 9,
+          "missed": 11
+        },
+        {
+          "macro_f1": 0.7446670090737888,
+          "accuracy": 0.7448979591836735,
+          "correct": 73,
+          "false_words": 5,
+          "missed": 16
+        }
+      ],
+      "pooled": {
+        "macro_f1": 0.8361297429773287,
+        "accuracy": 0.8020477815699659,
+        "correct": 235,
+        "false_words": 20,
+        "missed": 27
+      }
+    },
+    {
+      "style": "active",
+      "threshold": 0.15,
+      "folds": [
+        {
+          "macro_f1": 0.938548752834467,
+          "accuracy": 0.9186046511627907,
+          "correct": 79,
+          "false_words": 6,
+          "missed": 0
+        },
+        {
+          "macro_f1": 0.7976616499790106,
+          "accuracy": 0.7614678899082569,
+          "correct": 83,
+          "false_words": 9,
+          "missed": 12
+        },
+        {
+          "macro_f1": 0.7328179756751186,
+          "accuracy": 0.7346938775510204,
+          "correct": 72,
+          "false_words": 5,
+          "missed": 17
+        }
+      ],
+      "pooled": {
+        "macro_f1": 0.8341286859991706,
+        "accuracy": 0.7986348122866894,
+        "correct": 234,
+        "false_words": 20,
+        "missed": 29
+      }
+    },
+    {
+      "style": "active",
+      "threshold": 0.2,
+      "folds": [
+        {
+          "macro_f1": 0.938548752834467,
+          "accuracy": 0.9186046511627907,
+          "correct": 79,
+          "false_words": 6,
+          "missed": 0
+        },
+        {
+          "macro_f1": 0.7976616499790106,
+          "accuracy": 0.7614678899082569,
+          "correct": 83,
+          "false_words": 9,
+          "missed": 12
+        },
+        {
+          "macro_f1": 0.741555116670324,
+          "accuracy": 0.7551020408163265,
+          "correct": 74,
+          "false_words": 3,
+          "missed": 17
+        }
+      ],
+      "pooled": {
+        "macro_f1": 0.8390492375819307,
+        "accuracy": 0.8054607508532423,
+        "correct": 236,
+        "false_words": 18,
+        "missed": 29
+      }
+    },
+    {
+      "style": "active",
+      "threshold": 0.25,
+      "folds": [
+        {
+          "macro_f1": 0.938548752834467,
+          "accuracy": 0.9186046511627907,
+          "correct": 79,
+          "false_words": 6,
+          "missed": 0
+        },
+        {
+          "macro_f1": 0.8012269235179452,
+          "accuracy": 0.7706422018348624,
+          "correct": 84,
+          "false_words": 8,
+          "missed": 12
+        },
+        {
+          "macro_f1": 0.7319727891156462,
+          "accuracy": 0.7448979591836735,
+          "correct": 73,
+          "false_words": 3,
+          "missed": 18
+        }
+      ],
+      "pooled": {
+        "macro_f1": 0.8367424564314608,
+        "accuracy": 0.8054607508532423,
+        "correct": 236,
+        "false_words": 17,
+        "missed": 30
+      }
+    },
+    {
+      "style": "active",
+      "threshold": 0.3,
+      "folds": [
+        {
+          "macro_f1": 0.9401643990929707,
+          "accuracy": 0.9186046511627907,
+          "correct": 79,
+          "false_words": 4,
+          "missed": 2
+        },
+        {
+          "macro_f1": 0.7798583760989776,
+          "accuracy": 0.7522935779816514,
+          "correct": 82,
+          "false_words": 8,
+          "missed": 14
+        },
+        {
+          "macro_f1": 0.7187783446712018,
+          "accuracy": 0.7346938775510204,
+          "correct": 72,
+          "false_words": 3,
+          "missed": 19
+        }
+      ],
+      "pooled": {
+        "macro_f1": 0.8275878667790415,
+        "accuracy": 0.7952218430034129,
+        "correct": 233,
+        "false_words": 15,
+        "missed": 35
+      }
+    },
+    {
+      "style": "active",
+      "threshold": 0.35,
+      "folds": [
+        {
+          "macro_f1": 0.9304885590599877,
+          "accuracy": 0.9069767441860465,
+          "correct": 78,
+          "false_words": 4,
+          "missed": 3
+        },
+        {
+          "macro_f1": 0.7858679641046517,
+          "accuracy": 0.7614678899082569,
+          "correct": 83,
+          "false_words": 7,
+          "missed": 16
+        },
+        {
+          "macro_f1": 0.7182975754404326,
+          "accuracy": 0.7346938775510204,
+          "correct": 72,
+          "false_words": 3,
+          "missed": 20
+        }
+      ],
+      "pooled": {
+        "macro_f1": 0.8323220661789912,
+        "accuracy": 0.7952218430034129,
+        "correct": 233,
+        "false_words": 14,
+        "missed": 39
+      }
+    },
+    {
+      "style": "active",
+      "threshold": 0.4,
+      "folds": [
+        {
+          "macro_f1": 0.9255336969622684,
+          "accuracy": 0.9069767441860465,
+          "correct": 78,
+          "false_words": 2,
+          "missed": 5
+        },
+        {
+          "macro_f1": 0.7506147325315498,
+          "accuracy": 0.7431192660550459,
+          "correct": 81,
+          "false_words": 5,
+          "missed": 20
+        },
+        {
+          "macro_f1": 0.6580254010837512,
+          "accuracy": 0.6836734693877551,
+          "correct": 67,
+          "false_words": 3,
+          "missed": 26
+        }
+      ],
+      "pooled": {
+        "macro_f1": 0.8002320640173102,
+        "accuracy": 0.7713310580204779,
+        "correct": 226,
+        "false_words": 10,
+        "missed": 51
+      }
+    }
+  ]
+}
