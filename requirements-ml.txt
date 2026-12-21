@@ -1,0 +1,4 @@
+-r requirements.txt
+tensorflow==2.20.0
+numpy>=1.26,<3
+ijson>=3.3,<4

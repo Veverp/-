@@ -1,0 +1,10 @@
+* text=auto
+*.cmd text eol=crlf
+*.py text eol=lf
+*.json text eol=lf
+*.mp4 binary
+*.npz binary
+*.wasm binary
+*.keras binary
+*.task binary
+*.pdf binary

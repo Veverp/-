@@ -224,3 +224,29 @@ __marimo__/
 
 # Local tunnel connection data
 backend/.public-access/
+
+# Project files
+.public-access/
+.venv*/
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+.env
+.env.*
+node_modules/
+data/
+*.docx
+*.zip
+*.rar
+*.tmp
+.pytest_cache/
+qa-*.png
+qa_report*/
+qa-words/
+qa-ml/
+gestures/custom_vocabulary.json
+gestures/model_body/
+gestures/slovo_cache/*
+!gestures/slovo_cache/body_points/
+!gestures/slovo_cache/body_manifest.json

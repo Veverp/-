@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Подготовка примеров — Мост</title>
+  <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">мост<span>●</span></a>
+  <nav aria-label="Разделы"><a href="/">Звонки</a><a href="/lab">Жесты</a></nav>
+</header>
+<main class="lab">
+  <h1>Подготовка примеров</h1>
+  <div class="labgrid">
+    <section class="camera" aria-label="Камера">
+      <div class="preview">
+        <video id="video" autoplay muted playsinline></video>
+        <canvas id="overlay" aria-hidden="true"></canvas>
+        <div class="start-panel">
+          <button id="start">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="13" height="14" rx="3"/><path d="M15 10l7-4v12l-7-4z"/></svg>
+            Включить камеру
+          </button>
+        </div>
+        <button id="stop" class="secondary" disabled hidden>Выключить камеру</button>
+        <progress id="progress" value="0" max="100" aria-label="Запись" hidden></progress>
+      </div>
+      <p class="hint" id="status" role="status">Держите лицо, плечи и руки в кадре.</p>
+      <p id="error" role="alert"></p>
+    </section>
+    <div class="tools">
+      <section class="card recognition">
+        <div class="row"><h2>Текст</h2><button id="clearText" class="text-btn" disabled>Очистить</button></div>
+        <p id="transcript" aria-live="polite"></p>
+        <p id="result" aria-live="polite"></p>
+        <p id="autoStatus" class="hint" role="status"></p>
+        <div class="actions">
+          <button id="autoStart" disabled>Начать распознавание</button>
+          <button id="autoStop" class="danger" disabled hidden>Остановить</button>
+          <button id="predict" class="secondary" disabled>Один жест</button>
+        </div>
+      </section>
+      <details class="card" id="examples">
+        <summary>Примеры жестов</summary>
+        <div class="fields">
+          <select id="reference" aria-label="Выберите слово"></select>
+          <video id="referenceVideo" controls playsinline preload="none"></video>
+          <div class="hint">Slovo · <a href="/static/slovo_examples/ATTRIBUTION.txt">Авторы</a> · <a href="/static/slovo_examples/license_ru.pdf">Лицензия</a> · <a href="https://signlang.ru/dict/" target="_blank" rel="noopener">Словарь РЖЯ</a></div>
+          <button id="demoModel" class="secondary" disabled>Проверить на трёх видео</button>
+          <p id="demoResult" role="status"></p>
+        </div>
+      </details>
+      <details class="card" id="training">
+        <summary>Запись примеров</summary>
+        <div class="fields">
+          <label>ID исполнителя<input id="signer" maxlength="40" placeholder="person01"></label>
+          <label>Жест<select id="label"></select></label>
+          <p class="hint">Отсчёт 3 с, запись 2,5 с.</p>
+          <div class="actions">
+            <button id="record" disabled>Записать</button>
+            <button id="undo" class="secondary" disabled>Удалить последний</button>
+            <button id="export" class="secondary" disabled>Скачать JSON</button>
+          </div>
+          <details><summary>Записано по словам</summary><div id="counts"></div></details>
+        </div>
+      </details>
+      <details class="card" id="dictionary">
+        <summary>Добавить слова</summary>
+        <div class="fields">
+          <label>TXT или JSON<input id="wordfile" type="file" accept=".txt,.json"></label>
+          <a href="/static/words-example.txt" download>Пример списка</a>
+          <button id="importWords" class="secondary">Добавить из файла</button>
+          <p id="importStatus" class="hint" role="status">Для новых слов нужны примеры жестов и обучение модели.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</main>
+<script type="module" src="/static/training.js"></script>
+</body>
+</html>

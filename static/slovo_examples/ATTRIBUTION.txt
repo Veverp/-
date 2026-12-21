@@ -1,0 +1,2 @@
+Slovo: Russian Sign Language Dataset. Alexander Kapitanov, Karina Kvanchiani, Alexander Nagaev, Elizaveta Petrova. ICVS 2023. https://github.com/hukenovs/slovo
+Source: official slovo.zip and slovo_mediapipe.json. See license_en_us.pdf and license_ru.pdf. References are training examples, not evidence of accuracy.
